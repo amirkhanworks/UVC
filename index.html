@@ -1,0 +1,917 @@
+<!--
+  UVC Platform Website — Ummat Ventures Capital
+  ═══════════════════════════════════════════════
+  GITHUB PAGES DEPLOYMENT:
+  1. Push index.html + favicon.svg to a GitHub repo (root of main branch)
+  2. Settings → Pages → Source: Deploy from branch (main / root)
+  3. Live at: https://[username].github.io/[repo-name]/
+
+  CUSTOM DOMAIN (e.g. ummatventures.com):
+  1. Add a CNAME file to the repo containing just: ummatventures.com
+  2. Set DNS A records to: 185.199.108.153 / .109.153 / .110.153 / .111.153
+  3. Settings → Pages → Enforce HTTPS: enabled
+
+  Contact email placeholder: update ahmed@ummatventures.com before launch.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="UVC connects vetted Muslim startups in South Asia with Shariah-screened co-investment from HNIs, family offices, and Islamic institutions globally.">
+  <meta property="og:title" content="Ummat Ventures Capital — Halal Capital for Muslim Founders">
+  <meta property="og:description" content="Shariah-compliant co-investment connecting Muslim founders in South Asia with global halal capital.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0D2260">
+  <title>Ummat Ventures Capital — Shariah-Compliant Co-Investment</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    /* ── Variables ── */
+    :root {
+      --blue-900: #0D2260;
+      --blue-700: #1A3A8F;
+      --blue-500: #3B5FC0;
+      --blue-100: #DCE6F7;
+      --blue-50:  #F0F5FD;
+      --gold:     #C9A84C;
+      --gold-dark:#9E7C30;
+      --text:     #0F1729;
+      --muted:    #4A5A7A;
+      --white:    #FFFFFF;
+      --radius:   12px;
+      --transition: 0.25s ease;
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--white); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button { cursor: pointer; font-family: inherit; }
+
+    /* ── Typography ── */
+    .display { font-family: 'Playfair Display', serif; font-weight: 700; }
+    .eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+    .eyebrow-dark { color: var(--blue-500); }
+
+    /* ── Layout ── */
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 80px 0; }
+    .section-dark { background: var(--blue-900); color: var(--white); }
+    .section-light { background: var(--blue-50); }
+    .section-header { margin-bottom: 48px; }
+    .section-header .eyebrow { margin-bottom: 12px; }
+
+    /* ── Buttons ── */
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 13px 26px; border-radius: 8px; font-size: 15px; font-weight: 500; border: none; transition: all var(--transition); white-space: nowrap; }
+    .btn-primary { background: var(--blue-700); color: var(--white); }
+    .btn-primary:hover { background: var(--blue-500); }
+    .btn-gold { background: var(--gold); color: #1a1200; }
+    .btn-gold:hover { background: var(--gold-dark); }
+    .btn-outline { background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,0.6); }
+    .btn-outline:hover { border-color: white; background: rgba(255,255,255,0.08); }
+    .btn-full { width: 100%; justify-content: center; }
+
+    /* ── Navigation ── */
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 999; padding: 0 24px; height: 68px; display: flex; align-items: center; justify-content: space-between; background: transparent; transition: background var(--transition), box-shadow var(--transition); }
+    .nav.is-scrolled { background: var(--white); box-shadow: 0 1px 20px rgba(13,34,96,0.1); }
+    .nav-brand { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--white); letter-spacing: 0.02em; transition: color var(--transition); }
+    .nav.is-scrolled .nav-brand { color: var(--blue-700); }
+    .nav-desktop { display: none; align-items: center; gap: 32px; }
+    .nav-link { font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.82); transition: color var(--transition); }
+    .nav-link:hover { color: var(--white); }
+    .nav.is-scrolled .nav-link { color: var(--muted); }
+    .nav.is-scrolled .nav-link:hover { color: var(--blue-700); }
+    .nav-cta-desktop { padding: 9px 20px; font-size: 14px; }
+    .hamburger { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; width: 44px; height: 44px; background: none; border: none; padding: 0; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--white); border-radius: 2px; transition: all 0.3s; }
+    .nav.is-scrolled .hamburger span { background: var(--blue-700); }
+    .hamburger.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.is-open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu { display: none; position: fixed; top: 68px; left: 0; right: 0; background: var(--white); box-shadow: 0 12px 32px rgba(13,34,96,0.12); padding: 16px 24px 24px; z-index: 998; }
+    .mobile-menu.is-open { display: block; }
+    .mobile-menu a { display: block; padding: 13px 0; font-size: 16px; font-weight: 500; color: var(--text); border-bottom: 1px solid var(--blue-100); }
+    .mobile-menu a:last-of-type { border-bottom: none; }
+    .mobile-cta { margin-top: 16px; width: 100%; text-align: center; }
+
+    /* ── Hero ── */
+    .hero { position: relative; min-height: 100vh; background: var(--blue-900); display: flex; align-items: center; overflow: hidden; padding: 100px 0 80px; }
+    .hero-pattern { position: absolute; inset: 0; pointer-events: none; opacity: 0.06; }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-headline { font-size: clamp(42px, 7vw, 72px); line-height: 1.1; color: var(--white); margin: 16px 0 24px; }
+    .hero-sub { font-size: 17px; color: rgba(255,255,255,0.72); max-width: 520px; line-height: 1.7; margin-bottom: 40px; }
+    .hero-actions { display: flex; flex-direction: column; gap: 12px; }
+    .hero-scroll { margin-top: 56px; display: flex; justify-content: center; }
+    .hero-scroll a { color: rgba(255,255,255,0.45); display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; transition: color var(--transition); }
+    .hero-scroll a:hover { color: rgba(255,255,255,0.8); }
+    .scroll-icon { width: 22px; height: 22px; }
+
+    /* ── Stat Cards ── */
+    .stats-grid { display: grid; gap: 16px; margin-bottom: 40px; }
+    .stat-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-top: 3px solid var(--gold); border-radius: var(--radius); padding: 28px 24px; }
+    .stat-number { font-family: 'Playfair Display', serif; font-size: 40px; color: var(--white); line-height: 1.1; margin-bottom: 8px; }
+    .stat-label { font-size: 14px; color: rgba(255,255,255,0.62); }
+    .problem-body { font-size: 17px; color: rgba(255,255,255,0.78); max-width: 680px; line-height: 1.75; border-left: 3px solid var(--gold); padding-left: 20px; }
+
+    /* ── Three-column grid ── */
+    .grid-3 { display: grid; gap: 20px; }
+    .grid-2 { display: grid; gap: 40px; }
+
+    /* ── Solution cards ── */
+    .solution-card { border: 1px solid var(--blue-100); border-radius: var(--radius); padding: 32px 28px; display: flex; flex-direction: column; gap: 12px; transition: box-shadow var(--transition); }
+    .solution-card:hover { box-shadow: 0 8px 32px rgba(26,58,143,0.1); }
+    .solution-icon { width: 40px; height: 40px; background: var(--blue-50); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--blue-700); }
+    .solution-icon svg { width: 20px; height: 20px; }
+    .solution-title { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue-500); }
+    .solution-body { font-size: 15px; color: var(--muted); flex: 1; }
+    .solution-link { font-size: 14px; font-weight: 500; color: var(--blue-700); display: inline-flex; align-items: center; gap: 4px; }
+    .solution-link:hover { color: var(--blue-500); }
+
+    /* ── Flow diagram ── */
+    .flow { margin-top: 56px; }
+    .flow-label-top { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
+    .flow-steps { display: flex; flex-direction: column; gap: 0; }
+    .flow-step { display: flex; align-items: flex-start; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--blue-100); }
+    .flow-step:last-child { border-bottom: none; }
+    .flow-num { width: 28px; height: 28px; min-width: 28px; background: var(--blue-700); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; margin-top: 2px; }
+    .flow-text { font-size: 15px; color: var(--text); }
+
+    /* ── Shariah section ── */
+    .shariah-text { font-size: 16px; color: var(--muted); line-height: 1.8; margin-bottom: 24px; }
+    .contract-card { background: var(--white); border: 1px solid var(--blue-100); border-radius: var(--radius); padding: 24px; margin-bottom: 16px; }
+    .contract-card:last-child { margin-bottom: 0; }
+    .contract-name { font-size: 16px; font-weight: 600; color: var(--blue-700); margin-bottom: 8px; }
+    .contract-body { font-size: 14px; color: var(--muted); line-height: 1.7; }
+    .contract-tag { display: inline-block; font-size: 11px; font-weight: 500; background: #e8f5e9; color: #2e7d32; padding: 3px 10px; border-radius: 20px; margin-top: 10px; }
+
+    /* ── Founders section ── */
+    .benefit-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .benefit-item { display: flex; align-items: flex-start; gap: 12px; font-size: 15px; color: var(--text); }
+    .benefit-check { width: 22px; height: 22px; min-width: 22px; background: var(--blue-700); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+    .benefit-check svg { width: 12px; height: 12px; }
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+    .timeline-step { display: flex; gap: 16px; padding: 16px 0; position: relative; }
+    .timeline-step:not(:last-child)::after { content: ''; position: absolute; left: 15px; top: 42px; bottom: 0; width: 2px; background: var(--blue-100); }
+    .timeline-dot { width: 32px; height: 32px; min-width: 32px; background: var(--blue-100); color: var(--blue-700); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; z-index: 1; }
+    .timeline-content strong { display: block; font-size: 15px; font-weight: 600; color: var(--text); }
+    .timeline-content span { font-size: 13px; color: var(--muted); }
+    .founders-cta { margin-top: 36px; }
+
+    /* ── Investor cards ── */
+    .investor-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.13); border-radius: var(--radius); padding: 28px 24px; }
+    .investor-icon { width: 40px; height: 40px; background: rgba(201,168,76,0.18); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; color: var(--gold); }
+    .investor-icon svg { width: 20px; height: 20px; }
+    .investor-card h3 { font-size: 17px; font-weight: 600; color: var(--white); margin-bottom: 10px; }
+    .investor-card p { font-size: 14px; color: rgba(255,255,255,0.62); line-height: 1.7; }
+    .investor-cta { margin-top: 40px; }
+
+    /* ── Bio section ── */
+    .bio-avatar { width: 100px; height: 100px; background: var(--blue-700); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 28px; color: var(--white); margin-bottom: 20px; }
+    .bio-name { font-size: 20px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+    .bio-title { font-size: 14px; color: var(--blue-500); margin-bottom: 16px; }
+    .bio-text { font-size: 15px; color: var(--muted); line-height: 1.8; margin-bottom: 20px; }
+    .bio-linkedin { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: var(--blue-700); border: 1px solid var(--blue-100); border-radius: 8px; padding: 8px 16px; transition: all var(--transition); }
+    .bio-linkedin:hover { background: var(--blue-50); border-color: var(--blue-500); }
+    .bio-linkedin svg { width: 16px; height: 16px; }
+    .principles { display: flex; flex-direction: column; gap: 24px; }
+    .principle { display: flex; align-items: flex-start; gap: 16px; }
+    .principle-icon { width: 40px; height: 40px; min-width: 40px; background: var(--blue-50); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--blue-700); }
+    .principle-icon svg { width: 18px; height: 18px; }
+    .principle h4 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+    .principle p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+    /* ── Milestones ── */
+    .milestones-intro { font-size: 16px; color: var(--muted); max-width: 600px; margin-bottom: 40px; }
+    .milestone-list { display: flex; flex-direction: column; gap: 0; }
+    .milestone { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--blue-100); }
+    .milestone:last-child { border-bottom: none; }
+    .m-dot { width: 14px; height: 14px; min-width: 14px; border-radius: 50%; }
+    .m-done .m-dot { background: var(--blue-700); }
+    .m-progress .m-dot { background: var(--blue-500); border: 2px solid var(--blue-500); }
+    .m-upcoming .m-dot { background: transparent; border: 2px solid var(--blue-100); }
+    .m-status { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; min-width: 90px; }
+    .m-done .m-status { color: var(--blue-700); }
+    .m-progress .m-status { color: var(--blue-500); }
+    .m-upcoming .m-status { color: var(--muted); }
+    .m-text { font-size: 15px; color: var(--text); }
+    .m-upcoming .m-text { color: var(--muted); }
+    .milestones-close { margin-top: 36px; font-size: 16px; color: var(--muted); line-height: 1.75; max-width: 680px; border-left: 3px solid var(--blue-100); padding-left: 20px; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes pulse-dot {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.4; transform: scale(0.75); }
+      }
+      .m-progress .m-dot { animation: pulse-dot 2s ease-in-out infinite; }
+    }
+
+    /* ── Forms ── */
+    .forms-intro { font-size: 16px; color: var(--muted); max-width: 580px; margin-bottom: 48px; }
+    .form-card { background: var(--white); border: 1px solid var(--blue-100); border-radius: var(--radius); padding: 32px; }
+    .form-card-title { font-size: 20px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+    .form-card-sub { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 6px; }
+    .form-group input,
+    .form-group textarea { width: 100%; padding: 11px 14px; border: 1px solid #d0d9ee; border-radius: 8px; font-size: 15px; font-family: 'Inter', sans-serif; color: var(--text); background: var(--white); transition: border-color var(--transition); outline: none; }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--blue-500); box-shadow: 0 0 0 3px rgba(59,95,192,0.1); }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .radio-group { display: flex; flex-direction: column; gap: 8px; }
+    .radio-option { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--text); cursor: pointer; }
+    .radio-option input[type="radio"] { width: 16px; height: 16px; accent-color: var(--blue-700); cursor: pointer; }
+    .char-count { font-size: 12px; color: var(--muted); text-align: right; margin-top: 4px; }
+    .field-error { font-size: 12px; color: #c0392b; margin-top: 4px; display: none; }
+    .field-error.show { display: block; }
+    .form-success { display: none; text-align: center; padding: 40px 20px; }
+    .form-success.show { display: block; }
+    .success-icon { width: 56px; height: 56px; background: #e8f5e9; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; color: #2e7d32; }
+    .success-icon svg { width: 28px; height: 28px; }
+    .success-title { font-size: 20px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+    .success-text { font-size: 15px; color: var(--muted); }
+    .form-footer-note { margin-top: 16px; font-size: 13px; color: var(--muted); text-align: center; }
+    .form-footer-note a { color: var(--blue-700); text-decoration: underline; }
+
+    /* ── Footer ── */
+    .footer { background: var(--blue-900); color: var(--white); padding: 56px 0 0; }
+    .footer-grid { display: grid; gap: 40px; padding-bottom: 48px; }
+    .footer-brand { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--white); margin-bottom: 10px; }
+    .footer-tagline { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.6; max-width: 220px; }
+    .footer-nav-title { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+    .footer-links { display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { font-size: 14px; color: rgba(255,255,255,0.6); transition: color var(--transition); }
+    .footer-links a:hover { color: var(--white); }
+    .footer-social { display: flex; gap: 12px; margin-top: 0; }
+    .social-link { width: 40px; height: 40px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.6); transition: all var(--transition); }
+    .social-link:hover { background: rgba(255,255,255,0.14); color: var(--white); }
+    .social-link svg { width: 16px; height: 16px; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding: 20px 0; font-size: 12px; color: rgba(255,255,255,0.35); line-height: 1.7; }
+
+    /* ── Section heading sizes ── */
+    .section-h2 { font-size: 28px; font-weight: 600; color: var(--text); line-height: 1.25; }
+    .section-h2-white { font-size: 28px; font-weight: 600; color: var(--white); line-height: 1.25; }
+
+    /* ── Responsive: Tablet + Desktop ── */
+    @media (min-width: 640px) {
+      .hero-actions { flex-direction: row; }
+      .stats-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (min-width: 768px) {
+      .nav-desktop { display: flex; }
+      .hamburger { display: none; }
+      .section-h2 { font-size: 36px; }
+      .section-h2-white { font-size: 36px; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+      .flow-steps { flex-direction: row; gap: 0; }
+      .flow-step { flex-direction: column; align-items: center; text-align: center; border-bottom: none; border-right: 1px solid var(--blue-100); padding: 0 20px; flex: 1; }
+      .flow-step:last-child { border-right: none; }
+      .flow-num { margin-bottom: 10px; }
+      .flow-text { font-size: 13px; }
+      .footer-grid { grid-template-columns: 1.5fr 1fr; }
+    }
+
+    @media (min-width: 1024px) {
+      .container { padding: 0 40px; }
+      .section { padding: 96px 0; }
+    }
+
+    /* ── Focus ── */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible { outline: 2px solid var(--blue-500); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navigation ── -->
+  <nav class="nav" id="main-nav" role="navigation" aria-label="Main navigation">
+    <a href="#" class="nav-brand">UVC</a>
+    <div class="nav-desktop">
+      <a href="#founders" class="nav-link">For Founders</a>
+      <a href="#investors" class="nav-link">For Investors</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#apply" class="nav-link">Apply</a>
+      <a href="#apply" class="btn btn-primary nav-cta-desktop">Join the waitlist</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Mobile navigation">
+    <a href="#founders" class="mobile-link">For Founders</a>
+    <a href="#investors" class="mobile-link">For Investors</a>
+    <a href="#about" class="mobile-link">About</a>
+    <a href="#apply" class="mobile-link">Apply</a>
+    <a href="#apply" class="btn btn-primary btn-full mobile-cta">Join the waitlist</a>
+  </div>
+
+  <main>
+
+    <!-- ── Section 1: Hero ── -->
+    <section class="hero" id="about" aria-label="Hero">
+      <!-- Islamic geometric SVG pattern -->
+      <div class="hero-pattern" aria-hidden="true">
+        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="geo-pattern" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+              <!-- 8-pointed star -->
+              <polygon points="40,13 44,30 59,21 50,36 67,40 50,44 59,59 44,50 40,67 36,50 21,59 30,44 13,40 30,36 21,21 36,30" fill="white"/>
+              <!-- small diamond accents at corners -->
+              <polygon points="0,0 4,8 0,16 -4,8" fill="white" opacity="0.5"/>
+              <polygon points="80,0 84,8 80,16 76,8" fill="white" opacity="0.5"/>
+              <polygon points="0,80 4,88 0,96 -4,88" fill="white" opacity="0.5"/>
+              <polygon points="80,80 84,88 80,96 76,88" fill="white" opacity="0.5"/>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#geo-pattern)"/>
+        </svg>
+      </div>
+
+      <div class="container">
+        <div class="hero-content" style="max-width:640px">
+          <p class="eyebrow">Shariah-Compliant Venture Capital</p>
+          <h1 class="display hero-headline">Halal capital for<br>Muslim founders —<br>finally.</h1>
+          <p class="hero-sub">UVC connects vetted Muslim startups in South Asia with Shariah-screened co-investment from HNIs, family offices, and Islamic institutions globally.</p>
+          <div class="hero-actions">
+            <a href="#apply" class="btn btn-gold">Apply as a Founder &rarr;</a>
+            <a href="#investors" class="btn btn-outline">Invest via UVC</a>
+          </div>
+        </div>
+        <div class="hero-scroll">
+          <a href="#problem" aria-label="Scroll down">
+            <svg class="scroll-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Section 2: The Problem ── -->
+    <section class="section section-dark" id="problem" aria-label="The problem">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">The Gap</p>
+          <h2 class="section-h2-white" style="max-width:600px">Muslim founders receive less than 1% of global VC funding.</h2>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number">&lt;1%</div>
+            <div class="stat-label">of global VC funding reaches Muslim founders</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">90%+</div>
+            <div class="stat-label">of conventional VC structures involve riba</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">$100B+</div>
+            <div class="stat-label">in halal capital sits undeployed globally</div>
+          </div>
+        </div>
+        <p class="problem-body">This is not a funding problem. It is a structural problem — no trusted, Shariah-compliant infrastructure exists to connect Muslim founders to the capital that shares their values.</p>
+      </div>
+    </section>
+
+    <!-- ── Section 3: The Solution ── -->
+    <section class="section" id="how-it-works" aria-label="How UVC works">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow eyebrow-dark">How UVC Works</p>
+          <h2 class="section-h2">One platform. Three participants.<br>One shared purpose.</h2>
+        </div>
+        <div class="grid-3">
+          <div class="solution-card">
+            <div class="solution-icon"><i data-lucide="building-2"></i></div>
+            <p class="solution-title">Founders</p>
+            <p class="solution-body">Muslim startups and SMEs in South Asia submit to UVC's Shariah-screened deal room and access halal capital for the first time.</p>
+            <a href="#apply" class="solution-link">Apply <i data-lucide="arrow-right" style="width:14px;height:14px"></i></a>
+          </div>
+          <div class="solution-card">
+            <div class="solution-icon"><i data-lucide="users"></i></div>
+            <p class="solution-title">Investors</p>
+            <p class="solution-body">HNIs, family offices, and Islamic institutions access curated, vetted, Shariah-certified deal flow they can deploy with confidence.</p>
+            <a href="#investors" class="solution-link">Invest <i data-lucide="arrow-right" style="width:14px;height:14px"></i></a>
+          </div>
+          <div class="solution-card">
+            <div class="solution-icon"><i data-lucide="landmark"></i></div>
+            <p class="solution-title">Institutions</p>
+            <p class="solution-body">Islamic universities, incubators, and fintech partners co-create the ecosystem — sharing deal flow, knowledge, and brand association.</p>
+            <a href="#apply" class="solution-link">Partner <i data-lucide="arrow-right" style="width:14px;height:14px"></i></a>
+          </div>
+        </div>
+
+        <!-- Flow diagram -->
+        <div class="flow">
+          <p class="flow-label-top">How a deal moves through UVC</p>
+          <div class="flow-steps">
+            <div class="flow-step">
+              <div class="flow-num">1</div>
+              <p class="flow-text">Founder applies</p>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">2</div>
+              <p class="flow-text">Shariah screening</p>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">3</div>
+              <p class="flow-text">Listed in Deal Room</p>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">4</div>
+              <p class="flow-text">LP co-invests</p>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">5</div>
+              <p class="flow-text">Returns distributed</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Section 4: Shariah Compliance ── -->
+    <section class="section section-light" aria-label="Shariah compliance">
+      <div class="container">
+        <div class="grid-2" style="align-items:start">
+          <div>
+            <p class="eyebrow eyebrow-dark" style="margin-bottom:12px">Our Commitment</p>
+            <h2 class="section-h2" style="margin-bottom:24px">Every deal. Every dirham.<br>Shariah-certified.</h2>
+            <p class="shariah-text">All investments at UVC are structured exclusively under <strong>Mudarabah</strong> (profit-sharing) or <strong>Musharakah</strong> (joint venture) contracts — never through interest-bearing instruments.</p>
+            <p class="shariah-text">Our Shariah Supervisory Board reviews all fund documentation and certifies each deal before it is offered to investors. No investment will be marketed as Shariah-compliant until that board is constituted and has reviewed all fund documentation.</p>
+          </div>
+          <div>
+            <div class="contract-card">
+              <p class="contract-name">Mudarabah — Profit Sharing</p>
+              <p class="contract-body">Investor provides capital. Founder contributes expertise and effort. Profit is shared at an agreed ratio. Capital loss, if any, is borne by the investor — not through negligence. No riba. No interest.</p>
+              <span class="contract-tag">Faith-aligned</span>
+            </div>
+            <div class="contract-card">
+              <p class="contract-name">Musharakah — Joint Venture</p>
+              <p class="contract-body">Both parties contribute capital and share proportional profit and loss based on ownership stake. Equity-based. Transparent. Compliant with AAOIFI standards.</p>
+              <span class="contract-tag">Faith-aligned</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Section 5: For Founders ── -->
+    <section class="section" id="founders" aria-label="For founders">
+      <div class="container">
+        <p class="eyebrow eyebrow-dark" style="margin-bottom:12px">For Founders</p>
+        <h2 class="section-h2" style="margin-bottom:40px;max-width:520px">Funding that doesn't make you choose between growth and faith.</h2>
+        <div class="grid-2" style="align-items:start">
+          <div>
+            <ul class="benefit-list">
+              <li class="benefit-item">
+                <div class="benefit-check"><i data-lucide="check" style="width:12px;height:12px"></i></div>
+                Access halal capital without compromising on Islamic finance principles
+              </li>
+              <li class="benefit-item">
+                <div class="benefit-check"><i data-lucide="check" style="width:12px;height:12px"></i></div>
+                Shariah compliance certification for your funding round
+              </li>
+              <li class="benefit-item">
+                <div class="benefit-check"><i data-lucide="check" style="width:12px;height:12px"></i></div>
+                1:1 mentorship from operators who understand Muslim entrepreneur challenges
+              </li>
+              <li class="benefit-item">
+                <div class="benefit-check"><i data-lucide="check" style="width:12px;height:12px"></i></div>
+                Introductions to UVC's global investor network
+              </li>
+              <li class="benefit-item">
+                <div class="benefit-check"><i data-lucide="check" style="width:12px;height:12px"></i></div>
+                Pitch preparation and Deal Room listing
+              </li>
+            </ul>
+            <div class="founders-cta">
+              <a href="#apply" class="btn btn-primary">Start your application &rarr;</a>
+            </div>
+          </div>
+          <div>
+            <p style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin-bottom:20px">Application process</p>
+            <div class="timeline">
+              <div class="timeline-step">
+                <div class="timeline-dot">1</div>
+                <div class="timeline-content">
+                  <strong>Submit your application</strong>
+                  <span>10 minutes — name, idea, stage</span>
+                </div>
+              </div>
+              <div class="timeline-step">
+                <div class="timeline-dot">2</div>
+                <div class="timeline-content">
+                  <strong>Screening call with Ahmed</strong>
+                  <span>30 minutes — commercial and fit discussion</span>
+                </div>
+              </div>
+              <div class="timeline-step">
+                <div class="timeline-dot">3</div>
+                <div class="timeline-content">
+                  <strong>Shariah compliance review</strong>
+                  <span>Independent review by our Supervisory Board</span>
+                </div>
+              </div>
+              <div class="timeline-step">
+                <div class="timeline-dot">4</div>
+                <div class="timeline-content">
+                  <strong>Listed in UVC Deal Room</strong>
+                  <span>Visible to all verified investor members</span>
+                </div>
+              </div>
+              <div class="timeline-step">
+                <div class="timeline-dot">5</div>
+                <div class="timeline-content">
+                  <strong>Matched with aligned investors</strong>
+                  <span>Co-investment via Mudarabah or Musharakah</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Section 6: For Investors ── -->
+    <section class="section section-dark" id="investors" aria-label="For investors">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">For Investors</p>
+          <h2 class="section-h2-white">Deploy your capital where it<br>was always meant to go.</h2>
+        </div>
+        <div class="grid-3">
+          <div class="investor-card">
+            <div class="investor-icon"><i data-lucide="shield-check"></i></div>
+            <h3>Vetted deal flow</h3>
+            <p>Every startup in our Deal Room has passed commercial and Shariah due diligence. You only see what has already been screened.</p>
+          </div>
+          <div class="investor-card">
+            <div class="investor-icon"><i data-lucide="bar-chart-3"></i></div>
+            <h3>Transparent reporting</h3>
+            <p>Quarterly portfolio updates, exit tracking, and Shariah board certification on every deal — from day one to exit.</p>
+          </div>
+          <div class="investor-card">
+            <div class="investor-icon"><i data-lucide="layers"></i></div>
+            <h3>Flexible entry</h3>
+            <p>Join individual deals or subscribe to full Deal Room access. Minimum co-investment participation from $25,000.</p>
+          </div>
+        </div>
+        <div class="investor-cta">
+          <a href="#apply" class="btn btn-gold">Express investor interest &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Section 7: Founder Bio ── -->
+    <section class="section" aria-label="About the founder">
+      <div class="container">
+        <p class="eyebrow eyebrow-dark" style="margin-bottom:12px">The Founder</p>
+        <h2 class="section-h2" style="margin-bottom:40px">Built by someone who<br>lives this problem.</h2>
+        <div class="grid-2" style="align-items:start">
+          <div>
+            <div class="bio-avatar" aria-label="Ahmed Palwala initials">AP</div>
+            <p class="bio-name">Ahmed Palwala</p>
+            <p class="bio-title">Founder &amp; Managing Partner, UVC</p>
+            <p class="bio-text">Ahmed Palwala is the founder and managing partner of Ummat Ventures Capital. With deep roots in Muslim entrepreneur communities in India and a background in strategic growth and platform development, he is building the infrastructure the Islamic startup ecosystem has been missing.</p>
+            <a href="https://www.linkedin.com/in/ahmed-palwala/" target="_blank" rel="noopener noreferrer" class="bio-linkedin">
+              <i data-lucide="linkedin"></i>
+              View LinkedIn profile
+            </a>
+          </div>
+          <div class="principles">
+            <div class="principle">
+              <div class="principle-icon"><i data-lucide="map-pin"></i></div>
+              <div>
+                <h4>India-first, globally connected</h4>
+                <p>Muslim founder networks in South Asia are UVC's starting point — and our primary competitive advantage in deal origination.</p>
+              </div>
+            </div>
+            <div class="principle">
+              <div class="principle-icon"><i data-lucide="shield"></i></div>
+              <div>
+                <h4>Shariah-compliance is non-negotiable</h4>
+                <p>UVC will not market any investment as Shariah-compliant until our Supervisory Board is constituted and has certified it. No exceptions.</p>
+              </div>
+            </div>
+            <div class="principle">
+              <div class="principle-icon"><i data-lucide="trending-up"></i></div>
+              <div>
+                <h4>Platform before fund scale</h4>
+                <p>We are building the deal flow infrastructure first. The fund's scale follows proof of concept — not the other way around.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Section 8: Milestones ── -->
+    <section class="section section-light" aria-label="Progress and milestones">
+      <div class="container">
+        <p class="eyebrow eyebrow-dark" style="margin-bottom:12px">Where We Are</p>
+        <h2 class="section-h2" style="margin-bottom:16px">Pre-launch. Building in public.</h2>
+        <p class="milestones-intro">We don't believe in vanity metrics. Here is an honest account of where UVC stands and what comes next.</p>
+        <div class="milestone-list" role="list">
+          <div class="milestone m-done" role="listitem">
+            <div class="m-dot"></div>
+            <span class="m-status">Done</span>
+            <span class="m-text">Platform design and brand identity complete</span>
+          </div>
+          <div class="milestone m-done" role="listitem">
+            <div class="m-dot"></div>
+            <span class="m-status">Done</span>
+            <span class="m-text">Business plan published (Nov 2025) — revised with full regulatory pathway</span>
+          </div>
+          <div class="milestone m-progress" role="listitem">
+            <div class="m-dot"></div>
+            <span class="m-status">In progress</span>
+            <span class="m-text">Shariah Supervisory Board — scholar recruitment underway</span>
+          </div>
+          <div class="milestone m-progress" role="listitem">
+            <div class="m-dot"></div>
+            <span class="m-status">In progress</span>
+            <span class="m-text">SEBI AIF Category I registration — legal counsel engaged</span>
+          </div>
+          <div class="milestone m-upcoming" role="listitem">
+            <div class="m-dot"></div>
+            <span class="m-status">Q1 2026</span>
+            <span class="m-text">Platform MVP live — Deal Room open to first cohort</span>
+          </div>
+          <div class="milestone m-upcoming" role="listitem">
+            <div class="m-dot"></div>
+            <span class="m-status">Q2 2026</span>
+            <span class="m-text">First syndicate close — 10 LPs, $1M pooled, first 5 startups funded</span>
+          </div>
+          <div class="milestone m-upcoming" role="listitem">
+            <div class="m-dot"></div>
+            <span class="m-status">2026</span>
+            <span class="m-text">First 10 founders onboarded to the UVC ecosystem</span>
+          </div>
+        </div>
+        <p class="milestones-close">We are building this in public — with honest milestones and no vanity metrics. If you want to be part of the first cohort as a founder or investor, apply below.</p>
+      </div>
+    </section>
+
+    <!-- ── Section 9: Application Forms ── -->
+    <section class="section" id="apply" aria-label="Apply and join UVC">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow eyebrow-dark">Join UVC</p>
+          <h2 class="section-h2">Be part of the first cohort.</h2>
+        </div>
+        <p class="forms-intro">We are accepting applications from Muslim founders and expressions of interest from investors for our first syndicate close in Q2 2026.</p>
+
+        <div class="grid-2" style="align-items:start">
+
+          <!-- Founder form -->
+          <div class="form-card">
+            <p class="form-card-title">Apply as a Founder</p>
+            <p class="form-card-sub">For Muslim startups and SMEs seeking Shariah-compliant funding.</p>
+
+            <div class="form-success" id="founder-success">
+              <div class="success-icon"><i data-lucide="check-circle"></i></div>
+              <p class="success-title">Application received</p>
+              <p class="success-text">Thank you — Ahmed will review your application and be in touch within 48 hours.</p>
+            </div>
+
+            <form id="founder-form" novalidate>
+              <div class="form-group">
+                <label for="f-name">Full name <span aria-hidden="true" style="color:#c0392b">*</span></label>
+                <input type="text" id="f-name" name="name" placeholder="Your full name" autocomplete="name">
+                <p class="field-error" id="f-name-err">Please enter your full name.</p>
+              </div>
+              <div class="form-group">
+                <label for="f-email">Email address <span aria-hidden="true" style="color:#c0392b">*</span></label>
+                <input type="email" id="f-email" name="email" placeholder="you@example.com" autocomplete="email">
+                <p class="field-error" id="f-email-err">Please enter a valid email address.</p>
+              </div>
+              <div class="form-group">
+                <label for="f-biz">Business name <span aria-hidden="true" style="color:#c0392b">*</span></label>
+                <input type="text" id="f-biz" name="business" placeholder="Your startup or business name">
+                <p class="field-error" id="f-biz-err">Please enter your business name.</p>
+              </div>
+              <div class="form-group">
+                <label>Business stage <span aria-hidden="true" style="color:#c0392b">*</span></label>
+                <div class="radio-group">
+                  <label class="radio-option"><input type="radio" name="stage" value="idea"> Idea stage</label>
+                  <label class="radio-option"><input type="radio" name="stage" value="pre-revenue"> Pre-revenue</label>
+                  <label class="radio-option"><input type="radio" name="stage" value="revenue"> Revenue-generating</label>
+                </div>
+                <p class="field-error" id="f-stage-err">Please select your business stage.</p>
+              </div>
+              <div class="form-group">
+                <label for="f-desc">Brief description <span aria-hidden="true" style="color:#c0392b">*</span></label>
+                <textarea id="f-desc" name="description" placeholder="What does your business do? What problem does it solve? (max 300 characters)" maxlength="300" rows="3"></textarea>
+                <p class="char-count"><span id="f-desc-count">0</span>/300</p>
+                <p class="field-error" id="f-desc-err">Please provide a brief description.</p>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">Apply now &rarr;</button>
+            </form>
+            <p class="form-footer-note">Or email us directly: <a href="mailto:ahmed@ummatventures.com?subject=UVC%20Founder%20Application">ahmed@ummatventures.com</a></p>
+          </div>
+
+          <!-- Investor form -->
+          <div class="form-card">
+            <p class="form-card-title">Express Investor Interest</p>
+            <p class="form-card-sub">For HNIs, family offices, and Islamic institutions interested in co-investing.</p>
+
+            <div class="form-success" id="investor-success">
+              <div class="success-icon"><i data-lucide="check-circle"></i></div>
+              <p class="success-title">Interest registered</p>
+              <p class="success-text">Thank you — Ahmed will be in touch within 48 hours to discuss how UVC can serve your investment objectives.</p>
+            </div>
+
+            <form id="investor-form" novalidate>
+              <div class="form-group">
+                <label for="i-name">Full name <span aria-hidden="true" style="color:#c0392b">*</span></label>
+                <input type="text" id="i-name" name="name" placeholder="Your full name" autocomplete="name">
+                <p class="field-error" id="i-name-err">Please enter your full name.</p>
+              </div>
+              <div class="form-group">
+                <label for="i-email">Email address <span aria-hidden="true" style="color:#c0392b">*</span></label>
+                <input type="email" id="i-email" name="email" placeholder="you@example.com" autocomplete="email">
+                <p class="field-error" id="i-email-err">Please enter a valid email address.</p>
+              </div>
+              <div class="form-group">
+                <label for="i-org">Organisation / fund name</label>
+                <input type="text" id="i-org" name="org" placeholder="Your firm or family office (optional)">
+              </div>
+              <div class="form-group">
+                <label>Typical co-investment cheque <span aria-hidden="true" style="color:#c0392b">*</span></label>
+                <div class="radio-group">
+                  <label class="radio-option"><input type="radio" name="cheque" value="10-50k"> $10K – $50K</label>
+                  <label class="radio-option"><input type="radio" name="cheque" value="50-200k"> $50K – $200K</label>
+                  <label class="radio-option"><input type="radio" name="cheque" value="200k+"> $200K+</label>
+                </div>
+                <p class="field-error" id="i-cheque-err">Please select a typical cheque size.</p>
+              </div>
+              <div class="form-group">
+                <label for="i-msg">Message <span style="color:var(--muted);font-weight:400">(optional)</span></label>
+                <textarea id="i-msg" name="message" placeholder="Any questions or context you'd like to share with Ahmed" rows="3"></textarea>
+              </div>
+              <button type="submit" class="btn btn-gold btn-full">Register interest &rarr;</button>
+            </form>
+            <p class="form-footer-note">Or email us: <a href="mailto:ahmed@ummatventures.com?subject=UVC%20Investor%20Interest">ahmed@ummatventures.com</a></p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">UVC</p>
+          <p class="footer-tagline">Shariah-compliant co-investment for Muslim founders in South Asia and beyond.</p>
+        </div>
+        <div>
+          <p class="footer-nav-title">Navigate</p>
+          <div class="footer-links">
+            <a href="#founders">For Founders</a>
+            <a href="#investors">For Investors</a>
+            <a href="#about">About</a>
+            <a href="#apply">Apply</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        &copy; 2025 Ummat Ventures Capital. All rights reserved. &nbsp;|&nbsp; Not a regulated investment product. Subject to SEBI AIF Category I registration. &nbsp;|&nbsp; ummatventures.com
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script defer>
+    document.addEventListener('DOMContentLoaded', function () {
+
+      // ── Lucide icons ──
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+
+      // ── Nav: scroll behavior ──
+      var nav = document.getElementById('main-nav');
+      function updateNav() {
+        if (window.scrollY > 60) {
+          nav.classList.add('is-scrolled');
+        } else {
+          nav.classList.remove('is-scrolled');
+        }
+      }
+      window.addEventListener('scroll', updateNav, { passive: true });
+      updateNav();
+
+      // ── Mobile menu ──
+      var hamburger = document.getElementById('hamburger');
+      var mobileMenu = document.getElementById('mobile-menu');
+      hamburger.addEventListener('click', function () {
+        var isOpen = mobileMenu.classList.toggle('is-open');
+        hamburger.classList.toggle('is-open', isOpen);
+        hamburger.setAttribute('aria-expanded', isOpen);
+      });
+      // Close on link click
+      mobileMenu.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          mobileMenu.classList.remove('is-open');
+          hamburger.classList.remove('is-open');
+          hamburger.setAttribute('aria-expanded', 'false');
+        });
+      });
+      // Close on outside click
+      document.addEventListener('click', function (e) {
+        if (!nav.contains(e.target) && !mobileMenu.contains(e.target)) {
+          mobileMenu.classList.remove('is-open');
+          hamburger.classList.remove('is-open');
+          hamburger.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // ── Textarea char counter ──
+      var desc = document.getElementById('f-desc');
+      var count = document.getElementById('f-desc-count');
+      if (desc && count) {
+        desc.addEventListener('input', function () {
+          count.textContent = desc.value.length;
+        });
+      }
+
+      // ── Form helpers ──
+      function isValidEmail(v) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+      }
+      function showError(id, show) {
+        var el = document.getElementById(id);
+        if (el) el.classList.toggle('show', show);
+      }
+      function clearErrors(ids) {
+        ids.forEach(function (id) { showError(id, false); });
+      }
+
+      // ── Founder form ──
+      var founderForm = document.getElementById('founder-form');
+      var founderSuccess = document.getElementById('founder-success');
+      if (founderForm) {
+        founderForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = founderForm.querySelector('#f-name').value.trim();
+          var email = founderForm.querySelector('#f-email').value.trim();
+          var biz = founderForm.querySelector('#f-biz').value.trim();
+          var stage = founderForm.querySelector('input[name="stage"]:checked');
+          var desc2 = founderForm.querySelector('#f-desc').value.trim();
+          var valid = true;
+          clearErrors(['f-name-err', 'f-email-err', 'f-biz-err', 'f-stage-err', 'f-desc-err']);
+          if (!name) { showError('f-name-err', true); valid = false; }
+          if (!isValidEmail(email)) { showError('f-email-err', true); valid = false; }
+          if (!biz) { showError('f-biz-err', true); valid = false; }
+          if (!stage) { showError('f-stage-err', true); valid = false; }
+          if (!desc2) { showError('f-desc-err', true); valid = false; }
+          if (valid) {
+            founderForm.style.display = 'none';
+            founderSuccess.classList.add('show');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+          }
+        });
+      }
+
+      // ── Investor form ──
+      var investorForm = document.getElementById('investor-form');
+      var investorSuccess = document.getElementById('investor-success');
+      if (investorForm) {
+        investorForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = investorForm.querySelector('#i-name').value.trim();
+          var email = investorForm.querySelector('#i-email').value.trim();
+          var cheque = investorForm.querySelector('input[name="cheque"]:checked');
+          var valid = true;
+          clearErrors(['i-name-err', 'i-email-err', 'i-cheque-err']);
+          if (!name) { showError('i-name-err', true); valid = false; }
+          if (!isValidEmail(email)) { showError('i-email-err', true); valid = false; }
+          if (!cheque) { showError('i-cheque-err', true); valid = false; }
+          if (valid) {
+            investorForm.style.display = 'none';
+            investorSuccess.classList.add('show');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+          }
+        });
+      }
+
+    });
+  </script>
+</body>
+</html>
